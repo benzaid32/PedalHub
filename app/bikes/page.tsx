@@ -90,6 +90,12 @@ export default function BikesPage() {
       ::-webkit-scrollbar-thumb:hover {
         background: var(--scrollbar-thumb-color-hover, ${activeColor}dd);
       }
+      @media (max-width: 768px) {
+        ::-webkit-scrollbar {
+          width: 6px;
+          height: 6px;
+        }
+      }
     `;
     document.head.appendChild(styleElement);
     
@@ -103,7 +109,7 @@ export default function BikesPage() {
       {!showFullScreen && <Header />}
       
       <motion.main 
-        className="flex-1 relative flex flex-col mt-8"
+        className="flex-1 relative flex flex-col mt-2 md:mt-4 px-4 sm:px-6 md:px-8"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
@@ -111,47 +117,49 @@ export default function BikesPage() {
         {/* Page header section */}
         {!showFullScreen && (
           <motion.div 
-            className="w-full pt-8 pb-4 px-4"
+            className="w-full pt-4 md:pt-6 pb-6 md:pb-8"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
             <div className="max-w-6xl mx-auto">
-              <div className="flex justify-between items-center mb-4">
+              <div className="flex justify-between items-center mb-6 md:mb-8">
                 <Link 
                   href="/"
                   className="text-gray-600 hover:text-gray-900 transition-colors flex items-center gap-2 text-sm"
+                  aria-label="Back to home"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M19 12H5M12 19l-7-7 7-7" />
                   </svg>
-                  <span>Back to home</span>
+                  <span className="hidden sm:inline">Back to home</span>
                 </Link>
                 
                 <button 
                   onClick={() => setShowFullScreen(true)}
-                  className="transition-colors flex items-center gap-2 text-sm duration-300"
+                  className="transition-colors flex items-center gap-2 text-sm duration-300 p-2 rounded-full touch-manipulation"
                   style={{ color: activeColor }}
+                  aria-label="Fullscreen mode"
                 >
-                  <span>Fullscreen mode</span>
+                  <span className="hidden sm:inline">Fullscreen mode</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
                   </svg>
                 </button>
               </div>
               
-              <h1 className="text-3xl md:text-4xl font-light text-gray-800 mb-2">Our <span style={{ color: activeColor }} className="transition-colors duration-300">Bike Collection</span></h1>
-              <p className="text-gray-600 max-w-2xl text-sm">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-light text-gray-800 mb-4">Our <span style={{ color: activeColor }} className="transition-colors duration-300">Bike Collection</span></h1>
+              <p className="text-xs sm:text-sm text-gray-600 max-w-2xl">
                 Explore our premium selection of bikes designed for every riding style and terrain. 
                 From city commuting to mountain trails to racing circuits, we have the perfect bike for your needs.
-                Hover and interact with the 3D showcase to get a closer look.
+                <span className="hidden sm:inline"> Hover and interact with the 3D showcase to get a closer look.</span>
               </p>
             </div>
           </motion.div>
         )}
         
         {/* Enhanced bike carousel */}
-        <div className="flex-1 flex items-center justify-center w-full">
+        <div className="flex-1 flex items-center justify-center w-full mt-2 md:mt-4 mb-6 md:mb-10">
           <EnhancedBikeCarousel 
             bikes={bikes} 
             fullscreen={showFullScreen} 
@@ -163,7 +171,7 @@ export default function BikesPage() {
         {showFullScreen && (
           <button 
             onClick={() => setShowFullScreen(false)}
-            className="fixed top-6 right-6 z-30 bg-gray-100/80 hover:bg-gray-200/90 backdrop-blur-sm p-2 rounded-full transition-colors shadow-sm duration-300"
+            className="fixed top-4 right-4 md:top-6 md:right-6 z-30 bg-gray-100/80 hover:bg-gray-200/90 backdrop-blur-sm p-2 rounded-full transition-colors shadow-sm duration-300 touch-manipulation"
             aria-label="Exit fullscreen"
             style={{ color: activeColor }}
           >

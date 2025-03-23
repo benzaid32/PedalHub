@@ -4,22 +4,22 @@ import React from 'react';
 import Link from 'next/link';
 import { motion } from "framer-motion"
 
-const Footer: React.FC = () => {
+export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="py-2 px-4 border-t border-gray-200">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between">
         <div className="flex items-center gap-2 mb-2 md:mb-0">
-          <Link href="/" className="text-gray-600 hover:text-gray-900 text-xs transition-colors">
-            © {currentYear} PedalHub
+          <Link href="/" className="text-gray-600 hover:text-amber-600 text-xs transition-colors">
+            © {currentYear} Pedal<span className="text-amber-600 font-medium">Hub</span>
           </Link>
           <span className="h-1 w-1 rounded-full bg-gray-300"></span>
-          <Link href="#" className="text-gray-600 hover:text-gray-900 text-xs transition-colors">
+          <Link href="#" className="text-gray-600 hover:text-amber-600 text-xs transition-colors">
             Privacy
           </Link>
           <span className="h-1 w-1 rounded-full bg-gray-300"></span>
-          <Link href="#" className="text-gray-600 hover:text-gray-900 text-xs transition-colors">
+          <Link href="#" className="text-gray-600 hover:text-amber-600 text-xs transition-colors">
             Terms
           </Link>
         </div>
@@ -96,6 +96,4 @@ const Footer: React.FC = () => {
       </div>
     </footer>
   );
-};
-
-export default Footer; 
+} 

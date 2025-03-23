@@ -1,20 +1,57 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { accessoryCategories, titleVariants } from '../data/bikeData';
+import Link from 'next/link';
+import { accessoryCategories, titleVariants, bikeStyles } from '../data/bikeData';
 
 interface AccessoriesSectionProps {
   activeAccessory: number;
   setActiveAccessory: (index: number) => void;
   isHoveringRight: boolean;
   setIsHoveringRight: (isHovering: boolean) => void;
+  activeBikeStyle: number;
 }
 
 export const AccessoriesSection: React.FC<AccessoriesSectionProps> = ({
   activeAccessory,
   setActiveAccessory,
   isHoveringRight,
-  setIsHoveringRight
+  setIsHoveringRight,
+  activeBikeStyle
 }) => {
+  // Current accent color based on bike style passed as props
+  const accentColor = bikeStyles[activeBikeStyle].color;
+
+  // Professional SVG icons instead of emojis
+  const icons = [
+    // Safety Gear icon (helmet)
+    <svg key="safety" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+      <path d="M12 2a9 9 0 0 1 9 9v1.5A3.5 3.5 0 0 1 17.5 16h-11A3.5 3.5 0 0 1 3 12.5V11a9 9 0 0 1 9-9Z"></path>
+      <path d="M8 16v2"></path>
+      <path d="M16 16v2"></path>
+      <path d="M12 16v5"></path>
+    </svg>,
+    
+    // Performance Parts icon (gear)
+    <svg key="performance" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+      <circle cx="12" cy="12" r="10"></circle>
+      <path d="M14.31 8 20.05 17.94"></path>
+      <path d="M9.69 8 3.95 17.94"></path>
+      <path d="M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path>
+      <path d="M12 2v2"></path>
+      <path d="M12 22v-2"></path>
+      <path d="m17 20.66-1-1.73"></path>
+      <path d="M11 10.27 7 3.34"></path>
+    </svg>,
+    
+    // Comfort Add-ons icon (glove)
+    <svg key="comfort" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+      <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path>
+      <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"></path>
+      <path d="M10 10V2a2 2 0 0 0-2 2v0a2 2 0 0 0-2 2v4"></path>
+      <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
+    </svg>
+  ];
+
   return (
     <motion.div 
       className="flex flex-col items-center lg:items-start text-center lg:text-left px-3"
@@ -33,42 +70,68 @@ export const AccessoriesSection: React.FC<AccessoriesSectionProps> = ({
         }}
         style={{
           background: isHoveringRight 
-            ? `radial-gradient(circle at 70% 30%, ${accessoryCategories[activeAccessory].color}, transparent 70%)` 
+            ? `radial-gradient(circle at 70% 30%, ${accentColor}, transparent 70%)` 
             : "none"
         }}
         transition={{ duration: 0.5 }}
       />
       
       {/* Animated title with enhanced color accent */}
-      <div className="relative mb-2">
-        <h2 className="text-gray-800 text-xl lg:text-2xl font-light">
-          Accessory <span className="inline-block relative">
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={`title-${activeAccessory}`}
-                className="inline-block"
-                initial="hidden"
-                animate="visible"
-                exit="hidden"
-                variants={titleVariants}
-                transition={{ duration: 0.4 }}
-                style={{ 
-                  color: accessoryCategories[activeAccessory].color,
-                  textShadow: `0 0 10px ${accessoryCategories[activeAccessory].color}50`
+      <div className="relative mb-3">
+        <Link href="/accessories" passHref>
+          <motion.h2 
+            className="text-gray-800 text-xl lg:text-2xl font-light cursor-pointer inline-flex items-center gap-2 group"
+            whileHover={{ x: -3 }}
+          >
+            Accessory <span className="inline-block relative">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={`title-${activeBikeStyle}-${activeAccessory}`}
+                  className="inline-block"
+                  initial="hidden"
+                  animate="visible"
+                  exit="hidden"
+                  variants={titleVariants}
+                  transition={{ duration: 0.4 }}
+                  style={{ 
+                    color: accentColor,
+                    textShadow: `0 0 10px ${accentColor}50`
+                  }}
+                >
+                  Collection
+                </motion.span>
+              </AnimatePresence>
+            </span>
+            <motion.span 
+              className="text-xs opacity-0 group-hover:opacity-100 transition-opacity font-medium"
+              style={{ color: accentColor }}
+              initial={{ x: -10, opacity: 0 }}
+              animate={{ x: 0, opacity: 0 }}
+              whileHover={{ opacity: 1 }}
+            >
+              Discover
+              <motion.span 
+                className="inline-block ml-1"
+                animate={{ x: [0, 3, 0] }}
+                transition={{ 
+                  repeat: Infinity, 
+                  repeatType: "loop", 
+                  duration: 1.5,
+                  repeatDelay: 0.5
                 }}
               >
-                Collection
+                →
               </motion.span>
-            </AnimatePresence>
-          </span>
-        </h2>
+            </motion.span>
+          </motion.h2>
+        </Link>
       </div>
       
       {/* Dynamic description - With enhanced styling */}
       <AnimatePresence mode="wait">
         <motion.p 
           key={`desc-acc-${activeAccessory}`}
-          className="text-gray-600 mb-2 relative leading-snug text-xs max-w-[200px]"
+          className="text-gray-600 mb-4 relative leading-snug text-xs max-w-[200px]"
           style={{ lineHeight: `${1.5}rem` }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -79,36 +142,52 @@ export const AccessoriesSection: React.FC<AccessoriesSectionProps> = ({
         </motion.p>
       </AnimatePresence>
       
-      {/* Accessory type badges */}
-      <div className="flex justify-center lg:justify-start gap-2 mt-1">
+      {/* Accessory type badges - Improved with professional icons */}
+      <div className="flex justify-center lg:justify-start gap-3 mt-1">
         {accessoryCategories.map((category, index) => (
           <motion.button
             key={`acc-${index}`}
-            className={`transition-all duration-300 text-xs rounded-full flex items-center gap-1.5 px-2 py-1 ${
+            className={`transition-all duration-300 text-xs rounded-full flex items-center gap-2 ${
               activeAccessory === index 
-                ? 'bg-gray-100 shadow-sm border border-gray-200' 
-                : 'bg-transparent border border-transparent'
+                ? `bg-white shadow-sm border border-${accentColor.replace('#', '')}30 px-3 py-1.5` 
+                : 'bg-transparent border border-transparent px-2 py-1.5'
             }`}
             style={{ 
               color: activeAccessory === index 
-                ? accessoryCategories[index].color
+                ? accentColor
                 : 'rgb(107, 114, 128)' 
             }}
             onClick={() => setActiveAccessory(index)}
-            whileHover={{ scale: 1.05 }}
+            whileHover={{ 
+              scale: 1.05, 
+              backgroundColor: 'rgba(255, 255, 255, 0.8)',
+              boxShadow: '0 2px 5px rgba(0,0,0,0.05)'
+            }}
             whileTap={{ scale: 0.95 }}
           >
-            <span className="text-lg">{category.icon}</span>
-            {activeAccessory === index && (
-              <motion.span
-                initial={{ opacity: 0, width: 0 }}
-                animate={{ opacity: 1, width: 'auto' }}
-                exit={{ opacity: 0, width: 0 }}
-                className="overflow-hidden whitespace-nowrap"
-              >
-                {category.name}
-              </motion.span>
-            )}
+            <motion.div 
+              className={`flex items-center justify-center ${
+                activeAccessory === index 
+                  ? 'opacity-100'
+                  : 'opacity-75'
+              }`}
+              whileHover={{ scale: 1.1 }}
+            >
+              {icons[index]}
+            </motion.div>
+            
+            <AnimatePresence>
+              {activeAccessory === index && (
+                <motion.span
+                  initial={{ opacity: 0, width: 0 }}
+                  animate={{ opacity: 1, width: 'auto' }}
+                  exit={{ opacity: 0, width: 0 }}
+                  className="overflow-hidden whitespace-nowrap font-medium"
+                >
+                  {category.name}
+                </motion.span>
+              )}
+            </AnimatePresence>
           </motion.button>
         ))}
       </div>

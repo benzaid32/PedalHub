@@ -6,42 +6,11 @@ import Footer from "../components/Footer"
 import { motion } from "framer-motion"
 import Link from "next/link"
 import Image from "next/image"
+import { accessoryCategories, bikeStyles } from "../data/bikeData"
 
-export default function ServicesPage() {
-  const services = [
-    {
-      id: "repair",
-      name: "Bike Repair & Maintenance",
-      description: "Our certified technicians can fix anything from flat tires to complex drivetrain issues. We offer tune-ups, component replacements, and full overhauls.",
-      icon: "🔧",
-      color: "#22c55e", // Green
-      image: "/images/bike-repair.jpg"
-    },
-    {
-      id: "fitting",
-      name: "Professional Bike Fitting",
-      description: "Get the perfect fit for maximum comfort and efficiency. Our expert fitting service helps prevent injuries and enhances your riding experience.",
-      icon: "📏",
-      color: "#f97316", // Orange
-      image: "/images/bike-fitting.jpg"
-    },
-    {
-      id: "customization",
-      name: "Custom Builds & Upgrades",
-      description: "Dream it, build it. From custom paint jobs to component selection, we'll help create your perfect ride with premium parts and expert assembly.",
-      icon: "⚙️",
-      color: "#3b82f6", // Blue
-      image: "/images/bike-custom.jpg"
-    },
-    {
-      id: "lessons",
-      name: "Riding Lessons & Tours",
-      description: "New to cycling or looking to improve? Our instructors offer private lessons and guided tours for all skill levels on road, trail, or city routes.",
-      icon: "🗺️",
-      color: "#8b5cf6", // Purple
-      image: "/images/bike-lessons.jpg"
-    }
-  ];
+export default function AccessoryCollectionPage() {
+  // Starting with the first bike style color by default
+  const accentColor = bikeStyles[0].color;
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
@@ -57,7 +26,7 @@ export default function ServicesPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              Our <span className="text-amber-600">Services</span>
+              Accessory <span style={{ color: accentColor }}>Collection</span>
             </motion.h1>
             <motion.p 
               className="text-gray-600 max-w-2xl mx-auto text-sm"
@@ -65,14 +34,14 @@ export default function ServicesPage() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.2, duration: 0.5 }}
             >
-              From routine maintenance to custom builds, our expert staff is dedicated to keeping you riding smoothly and safely. 
-              All services include a complimentary safety check and cleaning.
+              Enhance your cycling experience with our premium selection of bike accessories.
+              From essential safety gear to performance parts and comfort add-ons, we've got everything you need.
             </motion.p>
           </div>
           
-          {/* Services grid */}
+          {/* Accessories grid */}
           <motion.div 
-            className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12"
+            className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12"
             variants={{
               hidden: { opacity: 0 },
               visible: { opacity: 1 }
@@ -84,42 +53,104 @@ export default function ServicesPage() {
               delayChildren: 0.3
             }}
           >
-            {services.map((service, index) => (
+            {accessoryCategories.map((category, index) => (
               <motion.div
-                key={service.id}
+                key={index}
                 className="bg-gray-50 rounded-lg overflow-hidden shadow-sm border border-gray-100 flex flex-col"
                 variants={{
                   hidden: { opacity: 0, y: 20 },
                   visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
                 }}
               >
-                <div className="aspect-video relative bg-gray-100">
-                  <div className="absolute inset-0 flex items-center justify-center bg-gray-200">
-                    <span className="text-4xl">{service.icon}</span>
+                <div className="aspect-video relative bg-gray-100 overflow-hidden">
+                  <div 
+                    className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-white to-gray-100"
+                    style={{ 
+                      background: `linear-gradient(135deg, white, ${category.color}15)`
+                    }}
+                  >
+                    {index === 0 && (
+                      // Safety Gear icon (helmet)
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke={category.color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-16 h-16 opacity-80">
+                        <path d="M12 2a9 9 0 0 1 9 9v1.5A3.5 3.5 0 0 1 17.5 16h-11A3.5 3.5 0 0 1 3 12.5V11a9 9 0 0 1 9-9Z"></path>
+                        <path d="M8 16v2"></path>
+                        <path d="M16 16v2"></path>
+                        <path d="M12 16v5"></path>
+                      </svg>
+                    )}
+                    {index === 1 && (
+                      // Performance Parts icon (gear)
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke={category.color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-16 h-16 opacity-80">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M14.31 8 20.05 17.94"></path>
+                        <path d="M9.69 8 3.95 17.94"></path>
+                        <path d="M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path>
+                        <path d="M12 2v2"></path>
+                        <path d="M12 22v-2"></path>
+                        <path d="m17 20.66-1-1.73"></path>
+                        <path d="M11 10.27 7 3.34"></path>
+                      </svg>
+                    )}
+                    {index === 2 && (
+                      // Comfort Add-ons icon (glove)
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke={category.color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-16 h-16 opacity-80">
+                        <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path>
+                        <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"></path>
+                        <path d="M10 10V2a2 2 0 0 0-2 2v0a2 2 0 0 0-2 2v4"></path>
+                        <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
+                      </svg>
+                    )}
                   </div>
                 </div>
                 <div className="p-6">
                   <div className="flex items-center gap-2 mb-3">
                     <span 
-                      className="text-2xl" 
-                      style={{ color: service.color }}
+                      className="flex items-center justify-center" 
+                      style={{ color: category.color }}
                     >
-                      {service.icon}
+                      {index === 0 && (
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+                          <path d="M12 2a9 9 0 0 1 9 9v1.5A3.5 3.5 0 0 1 17.5 16h-11A3.5 3.5 0 0 1 3 12.5V11a9 9 0 0 1 9-9Z"></path>
+                          <path d="M8 16v2"></path>
+                          <path d="M16 16v2"></path>
+                          <path d="M12 16v5"></path>
+                        </svg>
+                      )}
+                      {index === 1 && (
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <path d="M14.31 8 20.05 17.94"></path>
+                          <path d="M9.69 8 3.95 17.94"></path>
+                          <path d="M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path>
+                          <path d="M12 2v2"></path>
+                          <path d="M12 22v-2"></path>
+                          <path d="m17 20.66-1-1.73"></path>
+                          <path d="M11 10.27 7 3.34"></path>
+                        </svg>
+                      )}
+                      {index === 2 && (
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+                          <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path>
+                          <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"></path>
+                          <path d="M10 10V2a2 2 0 0 0-2 2v0a2 2 0 0 0-2 2v4"></path>
+                          <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
+                        </svg>
+                      )}
                     </span>
-                    <h2 className="text-xl text-gray-800 font-light">{service.name}</h2>
+                    <h2 className="text-xl text-gray-800 font-light">{category.name}</h2>
                   </div>
-                  <p className="text-gray-600 text-sm mb-4">{service.description}</p>
+                  <p className="text-gray-600 text-sm mb-4">{category.description}</p>
                   <div className="mt-auto pt-2">
                     <motion.button
                       className="px-4 py-1.5 rounded-full text-xs font-medium border transition-colors"
                       style={{ 
-                        borderColor: `${service.color}40`,
-                        color: service.color
+                        borderColor: `${category.color}40`,
+                        color: category.color
                       }}
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                     >
-                      Learn more
+                      Browse {category.name}
                     </motion.button>
                   </div>
                 </div>
@@ -134,10 +165,9 @@ export default function ServicesPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.7 }}
           >
-            <h2 className="text-2xl text-gray-800 font-light mb-3">Ready to book a service?</h2>
+            <h2 className="text-2xl text-gray-800 font-light mb-3">Find the perfect accessories for your ride</h2>
             <p className="text-gray-600 text-sm mb-5 max-w-2xl mx-auto">
-              Schedule an appointment online or visit our shop during business hours. 
-              We typically complete most services within 24-48 hours, depending on parts availability.
+              Browse our complete collection online or visit our store for expert advice on choosing the right accessories for your cycling style and needs.
             </p>
             <Link href="/buy-rent">
               <motion.button
@@ -145,7 +175,7 @@ export default function ServicesPage() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                Book Service
+                Shop Accessories
               </motion.button>
             </Link>
           </motion.div>

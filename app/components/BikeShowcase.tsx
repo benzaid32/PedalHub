@@ -105,17 +105,32 @@ export const BikeShowcase: React.FC<BikeShowcaseProps> = ({
         </div>
       </div>
       
-      {/* Simple Bike Type Label - aligned with website's minimalist style */}
-      <motion.div
-        className="text-center mb-4"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.5, duration: 0.4 }}
-      >
-        <span className="text-gray-800 text-sm font-light tracking-wider">
-          {bikeStyles[activeBikeStyle].label}
-        </span>
-      </motion.div>
+      <div className="pt-4">
+        {/* Enhanced Bike Type Label with color matching and subtle animation */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`bike-label-${activeBikeStyle}`}
+            className="text-center mb-4 relative"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.4 }}
+          >
+            <div className="flex flex-col items-center">
+              <span 
+                className="text-gray-800 text-sm md:text-base font-semibold tracking-wide"
+                style={{ color: bikeStyles[activeBikeStyle].color }}
+              >
+                {bikeStyles[activeBikeStyle].label}
+              </span>
+              <div 
+                className="h-0.5 w-8 mt-1 rounded-full" 
+                style={{ backgroundColor: bikeStyles[activeBikeStyle].color }}
+              />
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
       
       {/* Simplified Bike Style Selector */}
       <div className="flex justify-center gap-3">
@@ -130,9 +145,14 @@ export const BikeShowcase: React.FC<BikeShowcaseProps> = ({
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
           >
-            <div className={`w-2 h-2 rounded-full ${
-              activeBikeStyle === index ? 'bg-amber-600' : 'bg-gray-300'
-            }`} />
+            <div 
+              className={`w-2 h-2 rounded-full ${
+                activeBikeStyle === index ? '' : 'bg-gray-300'
+              }`}
+              style={{
+                backgroundColor: activeBikeStyle === index ? style.color : ''
+              }}
+            />
           </motion.button>
         ))}
       </div>

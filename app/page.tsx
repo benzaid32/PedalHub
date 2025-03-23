@@ -35,6 +35,9 @@ export default function Home() {
     setActiveBikeStyle(index);
     setHasInteracted(true);
     
+    // Save to localStorage for components to access
+    localStorage.setItem('activeBikeStyle', index.toString());
+    
     // Animate the center image - slower transition
     centerImageControls.start({
       scale: [1.05, 1],
@@ -54,7 +57,12 @@ export default function Home() {
     });
     
     const interval = setInterval(() => {
-      setActiveBikeStyle((prev) => (prev + 1) % bikeStyles.length);
+      setActiveBikeStyle((prev) => {
+        const newIndex = (prev + 1) % bikeStyles.length;
+        // Save auto-rotated bike style to localStorage
+        localStorage.setItem('activeBikeStyle', newIndex.toString());
+        return newIndex;
+      });
       
       // Animate the center image - slower and smoother transition
       centerImageControls.start({
@@ -130,6 +138,7 @@ export default function Home() {
               setActiveAccessory={setActiveAccessory}
               isHoveringRight={isHoveringRight}
               setIsHoveringRight={setIsHoveringRight}
+              activeBikeStyle={activeBikeStyle}
             />
           </motion.div>
         </motion.div>
