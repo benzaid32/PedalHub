@@ -1,0 +1,136 @@
+"use client"
+
+import { useState } from "react"
+import Header from "../components/Header"
+import Footer from "../components/Footer"
+import EnhancedBikeCarousel from "../components/EnhancedBikeCarousel"
+import { motion } from "framer-motion"
+import Link from "next/link"
+import { bikeStyles } from "../data/bikeData"
+
+export default function BikesPage() {
+  const [showFullScreen, setShowFullScreen] = useState(false);
+  
+  // Convert bikeStyles data to the format needed for EnhancedBikeCarousel
+  const bikes = [
+    {
+      id: "road-cruiser",
+      name: "Road Cruiser",
+      image: "/images/bike-urban.png",
+      price: "$49/day",
+      description: bikeStyles[0].description,
+      features: [
+        "City commuting", 
+        "Smooth riding", 
+        "Lightweight frame", 
+        "Reliable brakes", 
+        "7-speed gears"
+      ],
+      color: bikeStyles[0].color
+    },
+    {
+      id: "mountain-explorer",
+      name: "Mountain Explorer",
+      image: "/images/bike-mountain.png",
+      price: "$59/day",
+      description: bikeStyles[1].description,
+      features: [
+        "All-terrain", 
+        "Premium suspension", 
+        "Hydraulic brakes", 
+        "Durable frame", 
+        "21-speed gears"
+      ],
+      color: bikeStyles[1].color
+    },
+    {
+      id: "racing-pro",
+      name: "Racing Pro",
+      image: "/images/bike-racing.png",
+      price: "$69/day",
+      description: bikeStyles[2].description,
+      features: [
+        "Aerodynamic", 
+        "Carbon fiber", 
+        "Lightweight", 
+        "Performance focused", 
+        "Electronic shifting"
+      ],
+      color: bikeStyles[2].color
+    }
+  ];
+
+  return (
+    <div className="min-h-screen flex flex-col bg-white overflow-hidden">
+      {!showFullScreen && <Header />}
+      
+      <motion.main 
+        className="flex-1 relative flex flex-col mt-8"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5 }}
+      >
+        {/* Page header section */}
+        {!showFullScreen && (
+          <motion.div 
+            className="w-full pt-8 pb-4 px-4"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+          >
+            <div className="max-w-6xl mx-auto">
+              <div className="flex justify-between items-center mb-4">
+                <Link 
+                  href="/"
+                  className="text-gray-600 hover:text-gray-900 transition-colors flex items-center gap-2 text-sm"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                  </svg>
+                  <span>Back to home</span>
+                </Link>
+                
+                <button 
+                  onClick={() => setShowFullScreen(true)}
+                  className="text-amber-600 hover:text-amber-700 transition-colors flex items-center gap-2 text-sm"
+                >
+                  <span>Fullscreen mode</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+                  </svg>
+                </button>
+              </div>
+              
+              <h1 className="text-3xl md:text-4xl font-light text-gray-800 mb-2">Our <span className="text-amber-600">Bike Collection</span></h1>
+              <p className="text-gray-600 max-w-2xl text-sm">
+                Explore our premium selection of bikes designed for every riding style and terrain. 
+                From city commuting to mountain trails to racing circuits, we have the perfect bike for your needs.
+                Hover and interact with the 3D showcase to get a closer look.
+              </p>
+            </div>
+          </motion.div>
+        )}
+        
+        {/* Enhanced bike carousel */}
+        <div className="flex-1 flex items-center justify-center w-full">
+          <EnhancedBikeCarousel bikes={bikes} fullscreen={showFullScreen} />
+        </div>
+        
+        {/* Fullscreen exit button */}
+        {showFullScreen && (
+          <button 
+            onClick={() => setShowFullScreen(false)}
+            className="fixed top-6 right-6 z-30 bg-gray-100/80 hover:bg-gray-200/90 backdrop-blur-sm text-gray-800 p-2 rounded-full transition-colors shadow-sm"
+            aria-label="Exit fullscreen"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" />
+            </svg>
+          </button>
+        )}
+      </motion.main>
+      
+      {!showFullScreen && <Footer />}
+    </div>
+  )
+} 
