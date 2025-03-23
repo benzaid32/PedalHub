@@ -17,15 +17,27 @@ interface Bike {
 interface EnhancedBikeCarouselProps {
   bikes: Bike[];
   fullscreen?: boolean;
+  onBikeChange?: (index: number) => void;
 }
 
-export default function EnhancedBikeCarousel({ bikes, fullscreen = false }: EnhancedBikeCarouselProps) {
+export default function EnhancedBikeCarousel({ 
+  bikes, 
+  fullscreen = false, 
+  onBikeChange 
+}: EnhancedBikeCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(0); // -1 for left, 1 for right
   const [isHovering, setIsHovering] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const currentBike = bikes[currentIndex];
+  
+  // Notify parent component when bike changes
+  useEffect(() => {
+    if (onBikeChange) {
+      onBikeChange(currentIndex);
+    }
+  }, [currentIndex, onBikeChange]);
   
   // Auto-rotate carousel every 5 seconds if not hovering
   useEffect(() => {
@@ -151,7 +163,7 @@ export default function EnhancedBikeCarousel({ bikes, fullscreen = false }: Enha
               <h2 className="text-3xl font-light">{currentBike.name}</h2>
               
               <div className="flex items-center">
-                <div className="text-amber-600 text-xl font-medium">{currentBike.price}</div>
+                <div className="text-xl font-medium transition-colors duration-300" style={{ color: currentBike.color }}>{currentBike.price}</div>
                 <div className="ml-2 py-1 px-3 bg-gray-100 rounded-full text-xs text-gray-600">Per day rental</div>
               </div>
               
@@ -162,7 +174,7 @@ export default function EnhancedBikeCarousel({ bikes, fullscreen = false }: Enha
                 <ul className="space-y-2">
                   {currentBike.features.map((feature, index) => (
                     <li key={index} className="flex items-start text-sm">
-                      <svg className="w-4 h-4 text-amber-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-4 h-4 mr-2 mt-0.5 transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{ color: currentBike.color }}>
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
                       </svg>
                       <span className="text-gray-600">{feature}</span>
@@ -172,7 +184,10 @@ export default function EnhancedBikeCarousel({ bikes, fullscreen = false }: Enha
               </div>
               
               <div className="pt-2 flex gap-3">
-                <button className="flex-1 py-2 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-sm transition-colors">
+                <button 
+                  className="flex-1 py-2 rounded-full text-white text-sm transition-colors duration-300"
+                  style={{ backgroundColor: currentBike.color }}
+                >
                   Rent Now
                 </button>
                 <button className="flex-1 py-2 rounded-full border border-gray-300 hover:border-amber-500 text-gray-700 hover:text-amber-600 text-sm transition-colors">
@@ -196,9 +211,10 @@ export default function EnhancedBikeCarousel({ bikes, fullscreen = false }: Enha
             className="group"
           >
             <div 
-              className={`w-2 h-2 rounded-full transition-colors ${
-                index === currentIndex ? 'bg-amber-600' : 'bg-gray-300 group-hover:bg-gray-400'
-              }`} 
+              className="w-2 h-2 rounded-full transition-colors duration-300 group-hover:scale-125 transition-transform"
+              style={{ 
+                backgroundColor: index === currentIndex ? bike.color : '#d1d5db',
+              }}
             />
           </button>
         ))}

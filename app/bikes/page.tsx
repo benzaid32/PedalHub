@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
 import EnhancedBikeCarousel from "../components/EnhancedBikeCarousel"
@@ -10,6 +10,8 @@ import { bikeStyles } from "../data/bikeData"
 
 export default function BikesPage() {
   const [showFullScreen, setShowFullScreen] = useState(false);
+  const [currentBikeIndex, setCurrentBikeIndex] = useState(0);
+  const [activeColor, setActiveColor] = useState(bikeStyles[0].color);
   
   // Convert bikeStyles data to the format needed for EnhancedBikeCarousel
   const bikes = [
@@ -60,6 +62,42 @@ export default function BikesPage() {
     }
   ];
 
+  // Update color when bike changes
+  useEffect(() => {
+    setActiveColor(bikes[currentBikeIndex].color);
+    
+    // Apply scrollbar custom style
+    document.documentElement.style.setProperty('--scrollbar-thumb-color', activeColor);
+  }, [currentBikeIndex, bikes, activeColor]);
+
+  // Add dynamic scrollbar styles
+  useEffect(() => {
+    const styleElement = document.createElement('style');
+    styleElement.textContent = `
+      ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 5px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--scrollbar-thumb-color, ${activeColor});
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--scrollbar-thumb-color-hover, ${activeColor}dd);
+      }
+    `;
+    document.head.appendChild(styleElement);
+    
+    return () => {
+      document.head.removeChild(styleElement);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-white overflow-hidden">
       {!showFullScreen && <Header />}
@@ -92,7 +130,8 @@ export default function BikesPage() {
                 
                 <button 
                   onClick={() => setShowFullScreen(true)}
-                  className="text-amber-600 hover:text-amber-700 transition-colors flex items-center gap-2 text-sm"
+                  className="transition-colors flex items-center gap-2 text-sm duration-300"
+                  style={{ color: activeColor }}
                 >
                   <span>Fullscreen mode</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -101,7 +140,7 @@ export default function BikesPage() {
                 </button>
               </div>
               
-              <h1 className="text-3xl md:text-4xl font-light text-gray-800 mb-2">Our <span className="text-amber-600">Bike Collection</span></h1>
+              <h1 className="text-3xl md:text-4xl font-light text-gray-800 mb-2">Our <span style={{ color: activeColor }} className="transition-colors duration-300">Bike Collection</span></h1>
               <p className="text-gray-600 max-w-2xl text-sm">
                 Explore our premium selection of bikes designed for every riding style and terrain. 
                 From city commuting to mountain trails to racing circuits, we have the perfect bike for your needs.
@@ -113,15 +152,20 @@ export default function BikesPage() {
         
         {/* Enhanced bike carousel */}
         <div className="flex-1 flex items-center justify-center w-full">
-          <EnhancedBikeCarousel bikes={bikes} fullscreen={showFullScreen} />
+          <EnhancedBikeCarousel 
+            bikes={bikes} 
+            fullscreen={showFullScreen} 
+            onBikeChange={setCurrentBikeIndex}
+          />
         </div>
         
         {/* Fullscreen exit button */}
         {showFullScreen && (
           <button 
             onClick={() => setShowFullScreen(false)}
-            className="fixed top-6 right-6 z-30 bg-gray-100/80 hover:bg-gray-200/90 backdrop-blur-sm text-gray-800 p-2 rounded-full transition-colors shadow-sm"
+            className="fixed top-6 right-6 z-30 bg-gray-100/80 hover:bg-gray-200/90 backdrop-blur-sm p-2 rounded-full transition-colors shadow-sm duration-300"
             aria-label="Exit fullscreen"
+            style={{ color: activeColor }}
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" />
