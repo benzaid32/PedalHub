@@ -3,24 +3,14 @@
 import React from 'react'
 import Header from "./components/Header"
 import Footer from "./components/Footer"
-import { motion, AnimatePresence, useAnimation } from "framer-motion"
-import Image from "next/image"
-import Link from "next/link"
+import { motion } from "framer-motion"
 import BikeShowcase from './components/BikeShowcase'
 import RideSection from './components/RideSection'
 import AccessoriesSection from './components/AccessoriesSection'
-import { bikeStyles } from './data/bikeData'
-
-// Golden ratio constant
-const GOLDEN_RATIO = 1.618;
 
 export default function Home() {
   // State for bike styles
   const [activeBikeStyle, setActiveBikeStyle] = React.useState(0);
-  const [autoRotate, setAutoRotate] = React.useState(true);
-  const [hasInteracted, setHasInteracted] = React.useState(false);
-  const centerImageControls = useAnimation();
-  
   // State for left column (ride section)
   const [isHoveringLeft, setIsHoveringLeft] = React.useState(false);
 
@@ -28,65 +18,18 @@ export default function Home() {
   const [activeAccessory, setActiveAccessory] = React.useState(0);
   const [isHoveringRight, setIsHoveringRight] = React.useState(false);
   
-  // Handle bike style change
-  const handleBikeStyleChange = (index: number) => {
-    if (index === activeBikeStyle) return;
-    
-    setActiveBikeStyle(index);
-    setHasInteracted(true);
-    
-    // Save to localStorage for components to access
-    localStorage.setItem('activeBikeStyle', index.toString());
-    
-    // Animate the center image - slower transition
-    centerImageControls.start({
-      scale: [1.05, 1],
-      opacity: [0.9, 1],
-      transition: { duration: 1.2, ease: "easeInOut" }
-    });
-  };
-  
-  // Auto-rotate bike styles if user hasn't interacted - longer interval
-  React.useEffect(() => {
-    if (hasInteracted) return;
-    
-    // Preload all bike images to prevent flashing
-    bikeStyles.forEach(style => {
-      const img = document.createElement('img');
-      img.src = style.image;
-    });
-    
-    const interval = setInterval(() => {
-      setActiveBikeStyle((prev) => {
-        const newIndex = (prev + 1) % bikeStyles.length;
-        // Save auto-rotated bike style to localStorage
-        localStorage.setItem('activeBikeStyle', newIndex.toString());
-        return newIndex;
-      });
-      
-      // Animate the center image - slower and smoother transition
-      centerImageControls.start({
-        scale: [1.05, 1],
-        opacity: [0.9, 1],
-        transition: { duration: 1.2, ease: "easeInOut" }
-      });
-    }, 8000); // Increased from 5000 to 8000ms for more viewing time
-    
-    return () => clearInterval(interval);
-  }, [hasInteracted, centerImageControls]);
-  
-  // Handle accessory dot click
-  const handleAccessoryDotClick = (index: number) => {
-    setActiveAccessory(index);
-  };
-
   return (
-    <div className="w-screen h-screen bg-white text-gray-800 overflow-hidden flex flex-col">
+    <div className="min-h-dvh bg-white text-gray-800 overflow-x-clip flex flex-col">
       <Header />
       
-      <main className="flex-1 flex flex-col relative mt-10">
+      <main className="relative flex flex-1 flex-col">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[32rem] overflow-hidden" aria-hidden="true">
+          <div className="absolute left-1/2 top-1/3 h-72 w-72 -translate-x-1/2 rounded-full bg-amber-100/50 blur-3xl sm:h-96 sm:w-96" />
+          <div className="absolute -left-20 top-1/2 h-52 w-52 rounded-full bg-emerald-100/40 blur-3xl" />
+        </div>
+
         <motion.div 
-          className="flex-1 w-full max-w-screen-2xl mx-auto px-3 flex flex-col lg:flex-row items-center justify-between"
+          className="relative mx-auto grid w-full max-w-[1600px] flex-1 grid-cols-1 items-center gap-8 px-4 py-6 sm:px-6 sm:py-8 md:grid-cols-2 lg:min-h-[calc(100dvh-8.5rem)] lg:grid-cols-[minmax(190px,1fr)_minmax(0,3.2fr)_minmax(220px,1.1fr)] lg:gap-4 lg:px-8 lg:py-4 xl:gap-8"
           initial="hidden"
           animate="visible"
           variants={{
@@ -96,7 +39,7 @@ export default function Home() {
         >
           {/* Left Section - Ride Section (Urban, Mountain, Racing) */}
           <motion.div 
-            className="w-full pt-6 lg:w-1/5 lg:h-full relative"
+            className="relative order-2 w-full self-center lg:order-1"
             variants={{
               hidden: { opacity: 0, x: -30 },
               visible: { opacity: 1, x: 0, transition: { duration: 0.5 } }
@@ -111,7 +54,7 @@ export default function Home() {
           
           {/* Center Section - Bike Showcase */}
           <motion.div 
-            className="w-full lg:w-3/5 h-full z-10"
+            className="relative z-10 order-1 w-full md:col-span-2 lg:order-2 lg:col-span-1"
             variants={{
               hidden: { opacity: 0, y: 30 },
               visible: { opacity: 1, y: 0, transition: { duration: 0.7 } }
@@ -120,14 +63,12 @@ export default function Home() {
             <BikeShowcase 
               activeBikeStyle={activeBikeStyle}
               setActiveBikeStyle={setActiveBikeStyle}
-              autoRotate={autoRotate}
-              setAutoRotate={setAutoRotate}
             />
           </motion.div>
           
           {/* Right Section - Accessories */}
           <motion.div 
-            className="w-full pt-6 pb-2 lg:w-1/5 lg:h-full relative"
+            className="relative order-3 w-full self-center"
             variants={{
               hidden: { opacity: 0, x: 30 },
               visible: { opacity: 1, x: 0, transition: { duration: 0.5 } }
@@ -148,4 +89,3 @@ export default function Home() {
     </div>
   )
 }
-

@@ -1,21 +1,25 @@
 import type React from "react"
 import "./globals.css"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Inter } from "next/font/google"
 import Script from "next/script"
+import MotionProvider from "./components/MotionProvider"
 
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Pedahub - Bike Rental & Sales",
-  description: "Your biking safety",
-  generator: 'v0.dev',
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-    maximumScale: 5,
-    userScalable: true
-  }
+  title: {
+    default: "PedalHub | Bikes for City, Trail & Road",
+    template: "%s | PedalHub",
+  },
+  description: "Explore bikes, compare ownership and rental options, and request transparent workshop quotes from PedalHub.",
+}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true
 }
 
 export default function RootLayout({
@@ -26,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        {children}
+        <MotionProvider>{children}</MotionProvider>
         <Script id="viewport-height-fix" strategy="afterInteractive">
           {`
             // Set the value of vh to the actual viewport height
@@ -45,7 +49,3 @@ export default function RootLayout({
     </html>
   )
 }
-
-
-
-import './globals.css'
