@@ -54,7 +54,7 @@ export const AccessoriesSection: React.FC<AccessoriesSectionProps> = ({
 
   return (
     <motion.div 
-      className="flex flex-col items-center lg:items-start text-center lg:text-left px-3"
+      className="relative flex h-full flex-col items-center rounded-2xl border border-gray-100 bg-white/80 px-5 py-6 text-center shadow-[0_18px_50px_-36px_rgba(15,23,42,0.35)] backdrop-blur-sm sm:px-6 lg:items-start lg:border-transparent lg:bg-transparent lg:px-3 lg:py-0 lg:text-left lg:shadow-none"
       variants={{
         hidden: { opacity: 0, y: 30 },
         visible: { opacity: 1, y: 0, transition: { duration: 0.7 } }
@@ -80,7 +80,7 @@ export const AccessoriesSection: React.FC<AccessoriesSectionProps> = ({
       <div className="relative mb-3">
         <Link href="/accessories" passHref>
           <motion.h2 
-            className="text-gray-800 text-xl lg:text-2xl font-light cursor-pointer inline-flex items-center gap-2 group"
+            className="group inline-flex cursor-pointer flex-wrap items-center justify-center gap-2 text-xl font-light leading-snug text-gray-800 lg:justify-start lg:text-2xl"
             whileHover={{ x: -3 }}
           >
             Accessory <span className="inline-block relative">
@@ -131,8 +131,7 @@ export const AccessoriesSection: React.FC<AccessoriesSectionProps> = ({
       <AnimatePresence mode="wait">
         <motion.p 
           key={`desc-acc-${activeAccessory}`}
-          className="text-gray-600 mb-4 relative leading-snug text-xs max-w-[200px]"
-          style={{ lineHeight: `${1.5}rem` }}
+          className="relative mb-5 max-w-md text-sm leading-6 text-gray-600 lg:max-w-[220px] lg:text-xs"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
@@ -143,21 +142,24 @@ export const AccessoriesSection: React.FC<AccessoriesSectionProps> = ({
       </AnimatePresence>
       
       {/* Accessory type badges - Improved with professional icons */}
-      <div className="flex justify-center lg:justify-start gap-3 mt-1">
+      <div className="mt-1 flex max-w-full flex-wrap justify-center gap-2 lg:justify-start">
         {accessoryCategories.map((category, index) => (
           <motion.button
             key={`acc-${index}`}
-            className={`transition-all duration-300 text-xs rounded-full flex items-center gap-2 ${
+            className={`flex min-h-11 items-center gap-2 rounded-full text-xs transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 lg:min-h-0 ${
               activeAccessory === index 
-                ? `bg-white shadow-sm border border-${accentColor.replace('#', '')}30 px-3 py-1.5` 
+                ? 'border bg-white px-3 py-1.5 shadow-sm'
                 : 'bg-transparent border border-transparent px-2 py-1.5'
             }`}
             style={{ 
               color: activeAccessory === index 
                 ? accentColor
-                : 'rgb(107, 114, 128)' 
+                : 'rgb(107, 114, 128)',
+              borderColor: activeAccessory === index ? `${accentColor}30` : 'transparent'
             }}
             onClick={() => setActiveAccessory(index)}
+            aria-label={`Show ${category.name}`}
+            aria-pressed={activeAccessory === index}
             whileHover={{ 
               scale: 1.05, 
               backgroundColor: 'rgba(255, 255, 255, 0.8)',
@@ -195,4 +197,4 @@ export const AccessoriesSection: React.FC<AccessoriesSectionProps> = ({
   );
 };
 
-export default AccessoriesSection; 
+export default AccessoriesSection;

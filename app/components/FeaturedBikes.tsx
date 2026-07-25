@@ -37,19 +37,19 @@ export default function FeaturedBikes() {
   const bikes = [
     {
       name: "Mountain Explorer",
-      price: "$59/day",
+      price: "Rate on request",
       features: ["All-terrain", "Premium gears", "Lightweight"],
       color: "from-amber-400 to-amber-500"
     },
     {
       name: "Urban Cruiser",
-      price: "$49/day",
+      price: "Rate on request",
       features: ["City comfort", "Hybrid design", "Easy ride"],
       color: "from-emerald-400 to-emerald-600"
     },
     {
       name: "Speed Master",
-      price: "$69/day",
+      price: "Rate on request",
       features: ["Racing", "Performance", "Aerodynamic"],
       color: "from-sky-400 to-indigo-500"
     }
@@ -208,4 +208,4 @@ export default function FeaturedBikes() {
       </motion.div>
     </section>
   )
-} 
+}

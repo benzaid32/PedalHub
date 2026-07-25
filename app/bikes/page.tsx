@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useMemo } from "react"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
 import EnhancedBikeCarousel from "../components/EnhancedBikeCarousel"
@@ -14,19 +14,19 @@ export default function BikesPage() {
   const [activeColor, setActiveColor] = useState(bikeStyles[0].color);
   
   // Convert bikeStyles data to the format needed for EnhancedBikeCarousel
-  const bikes = [
+  const bikes = useMemo(() => [
     {
       id: "road-cruiser",
       name: "Road Cruiser",
       image: "/images/bike-urban.png",
-      price: "$49/day",
+      price: "Daily rental",
       description: bikeStyles[0].description,
       features: [
-        "City commuting", 
-        "Smooth riding", 
-        "Lightweight frame", 
-        "Reliable brakes", 
-        "7-speed gears"
+        "Paved-road category",
+        "Everyday commuting",
+        "Upright-use option",
+        "Specification on request",
+        "Availability confirmed"
       ],
       color: bikeStyles[0].color
     },
@@ -34,14 +34,14 @@ export default function BikesPage() {
       id: "mountain-explorer",
       name: "Mountain Explorer",
       image: "/images/bike-mountain.png",
-      price: "$59/day",
+      price: "Daily rental",
       description: bikeStyles[1].description,
       features: [
-        "All-terrain", 
-        "Premium suspension", 
-        "Hydraulic brakes", 
-        "Durable frame", 
-        "21-speed gears"
+        "Trail-oriented category",
+        "Rougher terrain",
+        "Suspension spec on request",
+        "Components confirmed",
+        "Availability confirmed"
       ],
       color: bikeStyles[1].color
     },
@@ -49,26 +49,27 @@ export default function BikesPage() {
       id: "racing-pro",
       name: "Racing Pro",
       image: "/images/bike-racing.png",
-      price: "$69/day",
+      price: "Daily rental",
       description: bikeStyles[2].description,
       features: [
-        "Aerodynamic", 
-        "Carbon fiber", 
-        "Lightweight", 
-        "Performance focused", 
-        "Electronic shifting"
+        "Road-performance category",
+        "Forward riding position",
+        "Frame spec on request",
+        "Components confirmed",
+        "Availability confirmed"
       ],
       color: bikeStyles[2].color
     }
-  ];
+  ], []);
 
   // Update color when bike changes
   useEffect(() => {
-    setActiveColor(bikes[currentBikeIndex].color);
+    const nextColor = bikes[currentBikeIndex].color;
+    setActiveColor(nextColor);
     
     // Apply scrollbar custom style
-    document.documentElement.style.setProperty('--scrollbar-thumb-color', activeColor);
-  }, [currentBikeIndex, bikes, activeColor]);
+    document.documentElement.style.setProperty('--scrollbar-thumb-color', nextColor);
+  }, [currentBikeIndex, bikes]);
 
   // Add dynamic scrollbar styles
   useEffect(() => {
@@ -105,25 +106,20 @@ export default function BikesPage() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white overflow-hidden">
+    <div className="min-h-dvh flex flex-col bg-white">
       {!showFullScreen && <Header />}
       
-      <motion.main 
-        className="flex-1 relative flex flex-col mt-2 md:mt-4 px-4 sm:px-6 md:px-8"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5 }}
-      >
+      <main className="relative flex flex-1 flex-col px-4 sm:px-6 lg:px-8">
         {/* Page header section */}
         {!showFullScreen && (
           <motion.div 
-            className="w-full pt-4 md:pt-6 pb-6 md:pb-8"
+            className="w-full pb-6 pt-7 sm:pt-10 md:pb-8"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
             <div className="max-w-6xl mx-auto">
-              <div className="flex justify-between items-center mb-6 md:mb-8">
+              <div className="mb-6 flex items-center justify-between md:mb-8">
                 <Link 
                   href="/"
                   className="text-gray-600 hover:text-gray-900 transition-colors flex items-center gap-2 text-sm"
@@ -148,18 +144,17 @@ export default function BikesPage() {
                 </button>
               </div>
               
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-light text-gray-800 mb-4">Our <span style={{ color: activeColor }} className="transition-colors duration-300">Bike Collection</span></h1>
-              <p className="text-xs sm:text-sm text-gray-600 max-w-2xl">
-                Explore our premium selection of bikes designed for every riding style and terrain. 
-                From city commuting to mountain trails to racing circuits, we have the perfect bike for your needs.
-                <span className="hidden sm:inline"> Hover and interact with the 3D showcase to get a closer look.</span>
+              <h1 className="mb-4 text-3xl font-light text-gray-800 sm:text-4xl">Our <span style={{ color: activeColor }} className="transition-colors duration-300">Bike Collection</span></h1>
+              <p className="max-w-2xl text-sm leading-6 text-gray-600">
+                Compare three distinct bike styles for city streets, mountain trails, and faster road riding.
+                <span className="hidden sm:inline"> Use the controls to inspect each model and its intended use.</span>
               </p>
             </div>
           </motion.div>
         )}
         
         {/* Enhanced bike carousel */}
-        <div className="flex-1 flex items-center justify-center w-full mt-2 md:mt-4 mb-6 md:mb-10">
+        <div className="mb-8 flex w-full flex-1 items-center justify-center md:mb-12">
           <EnhancedBikeCarousel 
             bikes={bikes} 
             fullscreen={showFullScreen} 
@@ -180,9 +175,9 @@ export default function BikesPage() {
             </svg>
           </button>
         )}
-      </motion.main>
+      </main>
       
       {!showFullScreen && <Footer />}
     </div>
   )
-} 
+}

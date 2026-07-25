@@ -16,7 +16,7 @@ export const RideSection: React.FC<RideSectionProps> = ({
 }) => {
   return (
     <motion.div 
-      className="flex flex-col items-center lg:items-end text-center lg:text-right px-3"
+      className="relative flex h-full flex-col items-center rounded-2xl border border-gray-100 bg-white/80 px-5 py-6 text-center shadow-[0_18px_50px_-36px_rgba(15,23,42,0.35)] backdrop-blur-sm sm:px-6 lg:items-end lg:border-transparent lg:bg-transparent lg:px-3 lg:py-0 lg:text-right lg:shadow-none"
       variants={{
         hidden: { opacity: 0, y: 30 },
         visible: { opacity: 1, y: 0, transition: { duration: 0.7 } }
@@ -39,8 +39,8 @@ export const RideSection: React.FC<RideSectionProps> = ({
       />
       
       {/* Animated title with enhanced color accent */}
-      <div className="relative mb-2">
-        <h2 className="text-gray-800 text-xl lg:text-2xl font-light">
+      <div className="relative mb-3">
+        <h2 className="text-xl font-light leading-snug text-gray-800 lg:text-2xl">
           Ride <span className="inline-block relative">
             <AnimatePresence mode="wait">
               <motion.span
@@ -67,8 +67,7 @@ export const RideSection: React.FC<RideSectionProps> = ({
       <AnimatePresence mode="wait">
         <motion.p 
           key={`desc-bike-${activeBikeStyle}`}
-          className="text-gray-600 mb-4 relative leading-snug text-xs max-w-[200px]"
-          style={{ lineHeight: `${1.5}rem` }}
+          className="relative mb-5 max-w-md text-sm leading-6 text-gray-600 lg:max-w-[220px] lg:text-xs"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
@@ -98,7 +97,7 @@ export const RideSection: React.FC<RideSectionProps> = ({
               />
             
               <motion.div
-                className="flex items-center gap-1.5 relative z-10 px-4 py-1.5 rounded-full border transition-colors font-medium text-xs cursor-pointer"
+                className="relative z-10 flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border px-5 py-2 text-sm font-medium transition-colors lg:min-h-0 lg:px-4 lg:py-1.5 lg:text-xs"
                 style={{ 
                   borderColor: `${bikeStyles[activeBikeStyle].color}50`,
                   color: bikeStyles[activeBikeStyle].color
@@ -135,4 +134,4 @@ export const RideSection: React.FC<RideSectionProps> = ({
   );
 };
 
-export default RideSection; 
+export default RideSection;

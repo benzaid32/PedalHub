@@ -8,23 +8,23 @@ import { motion } from "framer-motion"
 const faqs = [
   {
     question: "How do I choose the right bike for me?",
-    answer: "Selecting the right bike depends on your intended use, terrain, fitness level, and budget. Our Urban bikes are perfect for city commutes, Mountain bikes for off-road adventures, and Racing bikes for speed enthusiasts. Visit our Bikes page to explore options or contact us for personalized recommendations."
+    answer: "Start with intended use, terrain, riding position, fit, and budget. Road-oriented city bikes suit paved commutes, mountain bikes are intended for rougher terrain, and racing categories favor a faster road position. Compare the categories on the Bikes page, then confirm the current model specifications before booking."
   },
   {
     question: "Do you offer bike maintenance services?",
-    answer: "Yes, we offer comprehensive maintenance services including tune-ups, repairs, cleaning, and component upgrades. Check our Services page for details on maintenance packages and pricing."
+    answer: "The Services page outlines tune-ups, workshop service, and performance setup. We inspect the bike first and confirm the scope, price, and timing before any work begins."
   },
   {
     question: "What's your return policy?",
-    answer: "We offer a 30-day satisfaction guarantee on all new bikes. If you're not completely satisfied, you can return the bike in its original condition for a full refund or exchange. Rental equipment must be returned in good condition by the agreed return date."
+    answer: "Return and warranty terms depend on the bike and purchase agreement. We confirm the applicable terms in writing before payment. Rental return conditions and timing are also included in the booking confirmation."
   },
   {
     question: "Can I rent a bike before deciding to buy?",
-    answer: "Absolutely! Our 'Try Before You Buy' program allows you to rent any bike model and deduct the rental cost from your purchase if you decide to buy. This is a great way to ensure the bike suits your needs before committing."
+    answer: "You can ask to rent an available model before buying. If a purchase-credit offer is currently available, it will be shown in your written quote before you book; it is not assumed."
   },
   {
     question: "Do you offer delivery services?",
-    answer: "Yes, we offer free local delivery for purchases over $500. For rentals and other purchases, delivery is available within a 25-mile radius for a small fee. Please contact us for specific delivery rates to your location."
+    answer: "Delivery availability and cost depend on your location, the bike, and the booking dates. Contact us with your postcode or address and we will confirm the current service area and full fee before booking."
   },
   {
     question: "What accessories do you recommend for new cyclists?",
@@ -32,11 +32,11 @@ const faqs = [
   },
   {
     question: "How often should I service my bike?",
-    answer: "For regular riders, we recommend a basic service every 3-6 months. This includes checking brakes, gears, tire pressure, and chain lubrication. A comprehensive service is recommended annually, including component inspection and replacement as needed."
+    answer: "Service timing depends on the manufacturer, mileage, weather, terrain, and storage. Inspect tires, brakes, lights, and the drivetrain before riding, follow the bike manufacturer's schedule, and book an inspection when braking, steering, or shifting changes."
   },
   {
     question: "Do you offer financing options?",
-    answer: "Yes, we offer several financing options to make your purchase more affordable. These include layaway plans, monthly payment options, and seasonal promotions. Visit our Buy/Rent page or speak with our staff to learn more."
+    answer: "Payment and financing options can change. Ask us for the current available methods, total cost, and written terms before choosing a bike."
   }
 ];
 
@@ -48,18 +48,18 @@ export default function FAQ() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="flex min-h-dvh flex-col bg-white">
       <Header />
       
-      <main className="max-w-5xl mx-auto px-4 py-16">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-12"
+          className="mb-10 text-center sm:mb-12"
         >
-          <h1 className="text-4xl font-light text-gray-900 mb-4">Frequently Asked Questions</h1>
-          <p className="text-gray-600 max-w-3xl mx-auto">
+          <h1 className="mb-4 text-3xl font-light leading-tight text-gray-900 sm:text-4xl">Frequently Asked Questions</h1>
+          <p className="mx-auto max-w-3xl text-sm leading-6 text-gray-600 sm:text-base">
             Find answers to common questions about our bikes, services, and policies. 
             Can't find what you're looking for? Contact us directly.
           </p>
@@ -72,13 +72,15 @@ export default function FAQ() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: index * 0.1 }}
-              className="border border-gray-200 rounded-lg overflow-hidden"
+              className="overflow-hidden rounded-xl border border-gray-200 bg-white transition-shadow hover:shadow-sm"
             >
               <button
                 onClick={() => toggleFAQ(index)}
-                className="w-full flex justify-between items-center p-5 text-left"
+                className="flex min-h-14 w-full items-center justify-between gap-4 p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-500 sm:p-5"
+                aria-expanded={openIndex === index}
+                aria-controls={`faq-answer-${index}`}
               >
-                <span className="font-medium text-gray-900">{faq.question}</span>
+                <span className="text-sm font-medium leading-6 text-gray-900 sm:text-base">{faq.question}</span>
                 <svg
                   className={`w-5 h-5 text-gray-500 transition-transform ${
                     openIndex === index ? "transform rotate-180" : ""
@@ -97,6 +99,7 @@ export default function FAQ() {
               </button>
               
               <motion.div
+                id={`faq-answer-${index}`}
                 initial={false}
                 animate={{
                   height: openIndex === index ? "auto" : 0,
@@ -105,7 +108,7 @@ export default function FAQ() {
                 transition={{ duration: 0.3 }}
                 className="overflow-hidden"
               >
-                <div className="p-5 pt-0 text-gray-600 bg-gray-50">
+                <div className="bg-gray-50 p-4 pt-0 text-sm leading-6 text-gray-600 sm:p-5 sm:pt-0 sm:text-base">
                   {faq.answer}
                 </div>
               </motion.div>
@@ -117,14 +120,14 @@ export default function FAQ() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.8 }}
-          className="mt-16 text-center p-8 bg-gray-50 rounded-lg"
+          className="mt-12 rounded-2xl bg-gray-50 p-6 text-center sm:mt-16 sm:p-8"
         >
           <h2 className="text-2xl font-light text-gray-900 mb-4">Still have questions?</h2>
           <p className="text-gray-600 mb-6">
             Our team is here to help with any other questions you might have.
           </p>
           <a
-            href="mailto:contact@pedalhub.com"
+            href="mailto:contact@pedalhub.com?subject=PedalHub%20question"
             className="inline-block bg-amber-600 hover:bg-amber-700 text-white px-6 py-3 rounded-full transition-colors"
           >
             Contact Us
@@ -135,4 +138,4 @@ export default function FAQ() {
       <Footer />
     </div>
   )
-} 
+}

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 
 interface Bike {
@@ -27,25 +28,9 @@ export default function EnhancedBikeCarousel({
 }: EnhancedBikeCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(0); // -1 for left, 1 for right
-  const [isHovering, setIsHovering] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const currentBike = bikes[currentIndex];
-  
-  // Detect mobile screens
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    
-    return () => {
-      window.removeEventListener('resize', checkMobile);
-    };
-  }, []);
   
   // Notify parent component when bike changes
   useEffect(() => {
@@ -53,18 +38,6 @@ export default function EnhancedBikeCarousel({
       onBikeChange(currentIndex);
     }
   }, [currentIndex, onBikeChange]);
-  
-  // Auto-rotate carousel every 5 seconds if not hovering
-  useEffect(() => {
-    if (isHovering) return;
-    
-    const interval = setInterval(() => {
-      setDirection(1);
-      setCurrentIndex((prev) => (prev + 1) % bikes.length);
-    }, 5000);
-    
-    return () => clearInterval(interval);
-  }, [bikes.length, isHovering]);
   
   const goToPrevious = () => {
     setDirection(-1);
@@ -107,11 +80,7 @@ export default function EnhancedBikeCarousel({
 
   return (
     <div 
-      className={`w-full relative bg-white rounded-lg shadow-sm ${fullscreen ? 'h-screen' : 'h-[500px] sm:h-[550px] md:h-[600px] max-w-7xl mx-auto'}`}
-      onMouseEnter={() => setIsHovering(true)}
-      onMouseLeave={() => setIsHovering(false)}
-      onTouchStart={() => setIsHovering(true)}
-      onTouchEnd={() => setTimeout(() => setIsHovering(false), 5000)}
+      className={`relative w-full bg-white shadow-sm ${fullscreen ? 'min-h-dvh' : 'mx-auto min-h-[760px] max-w-7xl rounded-2xl border border-gray-100 sm:min-h-[820px] lg:h-[600px] lg:min-h-0'}`}
       ref={containerRef}
     >
       {/* Subtle background gradient */}
@@ -123,9 +92,9 @@ export default function EnhancedBikeCarousel({
       />
       
       {/* Content container */}
-      <div className="relative z-10 h-full flex flex-col md:flex-row items-center justify-center px-4 md:px-6">
+      <div className="relative z-10 flex h-full min-h-[inherit] flex-col items-center justify-center px-4 lg:flex-row lg:px-6">
         {/* Bike showcase */}
-        <div className="w-full md:w-2/3 h-[45%] md:h-full relative flex items-center justify-center">
+        <div className="relative flex h-[300px] w-full items-center justify-center sm:h-[360px] lg:h-full lg:w-2/3">
           <AnimatePresence initial={false} custom={direction} mode="wait">
             <motion.div
               key={currentBike.id}
@@ -136,7 +105,7 @@ export default function EnhancedBikeCarousel({
               animate="center"
               exit="exit"
             >
-              <div className="relative w-[85%] h-[85%]">
+              <div className="relative h-[86%] w-[88%]">
                 <Image 
                   src={currentBike.image} 
                   alt={currentBike.name}
@@ -150,12 +119,12 @@ export default function EnhancedBikeCarousel({
           </AnimatePresence>
           
           {/* Navigation arrows - larger on mobile */}
-          <div className={`${fullscreen ? 'w-full px-6 sm:px-12' : 'w-[90%] sm:w-[85%]'} absolute flex justify-between items-center`}>
+          <div className={`${fullscreen ? 'w-full px-1 sm:px-12' : 'w-full px-1 sm:w-[90%] sm:px-0'} absolute flex items-center justify-between`}>
             <motion.button
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
               onClick={goToPrevious}
-              className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/90 border border-gray-200 hover:border-amber-500 flex items-center justify-center text-gray-700 shadow-md touch-manipulation"
+              className="flex h-11 w-11 touch-manipulation items-center justify-center rounded-full border border-gray-200 bg-white/95 text-gray-700 shadow-md transition-colors hover:border-amber-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 sm:h-12 sm:w-12"
               aria-label="Previous bike"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -167,7 +136,7 @@ export default function EnhancedBikeCarousel({
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
               onClick={goToNext}
-              className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/90 border border-gray-200 hover:border-amber-500 flex items-center justify-center text-gray-700 shadow-md touch-manipulation"
+              className="flex h-11 w-11 touch-manipulation items-center justify-center rounded-full border border-gray-200 bg-white/95 text-gray-700 shadow-md transition-colors hover:border-amber-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 sm:h-12 sm:w-12"
               aria-label="Next bike"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -179,7 +148,7 @@ export default function EnhancedBikeCarousel({
         
         {/* Bike information */}
         <motion.div 
-          className={`${fullscreen ? 'w-full md:w-1/3 px-6 md:px-12' : 'w-full px-4 md:w-1/3'} h-[55%] md:h-full flex flex-col justify-start md:justify-center pt-6 md:pt-0 text-gray-800 overflow-y-auto`}
+          className={`${fullscreen ? 'w-full px-2 sm:px-6 lg:w-1/3 lg:px-12' : 'w-full px-2 sm:px-6 lg:w-1/3 lg:px-4'} flex h-auto flex-col justify-start pb-20 pt-4 text-gray-800 lg:h-full lg:justify-center lg:overflow-y-auto lg:pb-12 lg:pt-8`}
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5 }}
@@ -191,20 +160,20 @@ export default function EnhancedBikeCarousel({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.5 }}
-              className="space-y-5 md:space-y-7"
+              className="space-y-5 lg:space-y-6"
             >
-              <h2 className="text-2xl sm:text-3xl font-light">{currentBike.name}</h2>
+              <h2 className="text-2xl font-light sm:text-3xl">{currentBike.name}</h2>
               
               <div className="flex items-center">
                 <div className="text-xl font-medium transition-colors duration-300" style={{ color: currentBike.color }}>{currentBike.price}</div>
-                <div className="ml-2 py-1 px-3 bg-gray-100 rounded-full text-xs text-gray-600">Per day rental</div>
+                <div className="ml-2 rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-600">Rate confirmed at booking</div>
               </div>
               
-              <p className="text-xs sm:text-sm text-gray-600">{currentBike.description}</p>
+              <p className="text-sm leading-6 text-gray-600">{currentBike.description}</p>
               
               <div className="bg-gray-50 p-4 rounded-lg">
                 <h3 className="text-xs sm:text-sm text-gray-800 font-medium mb-3">Features:</h3>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                   {currentBike.features.map((feature, index) => (
                     <li key={index} className="flex items-start text-xs sm:text-sm">
                       <svg className="w-4 h-4 mr-2 mt-0.5 transition-colors duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{ color: currentBike.color }}>
@@ -216,22 +185,20 @@ export default function EnhancedBikeCarousel({
                 </ul>
               </div>
               
-              <div className="pt-3 flex gap-4">
-                <motion.button 
-                  className="flex-1 py-3 rounded-full text-white text-sm transition-colors duration-300 touch-manipulation shadow-sm"
+              <div className="flex flex-col gap-3 pt-2 sm:flex-row lg:flex-col xl:flex-row">
+                <Link
+                  href="/buy-rent#rental-options"
+                  className="inline-flex min-h-11 flex-1 touch-manipulation items-center justify-center rounded-full py-3 text-sm text-white shadow-sm transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
                   style={{ backgroundColor: currentBike.color }}
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.98 }}
                 >
                   Rent Now
-                </motion.button>
-                <motion.button 
-                  className="flex-1 py-3 rounded-full border border-gray-300 hover:border-amber-500 text-gray-700 hover:text-amber-600 text-sm transition-colors touch-manipulation"
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.98 }}
+                </Link>
+                <Link
+                  href="/buy-rent#plans"
+                  className="min-h-11 flex-1 touch-manipulation rounded-full border border-gray-300 py-3 text-center text-sm text-gray-700 transition-colors hover:border-amber-500 hover:text-amber-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
                 >
-                  Details
-                </motion.button>
+                  Buy options
+                </Link>
               </div>
             </motion.div>
           </AnimatePresence>
@@ -239,7 +206,7 @@ export default function EnhancedBikeCarousel({
       </div>
       
       {/* Bike selector dots - larger on mobile */}
-      <div className="absolute bottom-4 sm:bottom-6 left-0 right-0 flex justify-center gap-3">
+      <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-2 sm:bottom-5">
         {bikes.map((bike, index) => (
           <button
             key={`dot-${bike.id}`}
@@ -249,6 +216,7 @@ export default function EnhancedBikeCarousel({
             }}
             className="group p-2 touch-manipulation"
             aria-label={`Select ${bike.name}`}
+            aria-pressed={index === currentIndex}
           >
             <motion.div 
               className="w-3 h-3 sm:w-2 sm:h-2 rounded-full transition-colors duration-300 group-hover:scale-125"
@@ -264,4 +232,4 @@ export default function EnhancedBikeCarousel({
       </div>
     </div>
   );
-} 
+}
